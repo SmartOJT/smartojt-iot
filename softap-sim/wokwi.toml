@@ -1,0 +1,16 @@
+# SmartOJT: ESP32 trung tam PHAT WI-FI "SmartOJT-NET" + 1 kiosk vao Wi-Fi do (Wokwi gioi han 2 board)
+# Serial: 4000 (gateway) / 4001 (kiosk)
+[wokwi]
+version = 1
+
+[[mcu]]
+part = 'gw'
+firmware = 'build/gateway/gateway.ino.merged.bin'
+elf = 'build/gateway/gateway.ino.elf'
+rfc2217ServerPort = 4000
+
+[[mcu]]
+part = 'kiosk'
+firmware = 'build/kiosk/kiosk.ino.merged.bin'
+elf = 'build/kiosk/kiosk.ino.elf'
+rfc2217ServerPort = 4001

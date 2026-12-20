@@ -1,0 +1,279 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SmartOJT – Mô phỏng thiết bị IoT (Gateway + Kiosk)</title>
+<script src="https://cdn.jsdelivr.net/npm/qrcode-generator@1.4.4/qrcode.js"></script>
+<style>
+  :root { --bg:#14171c; --card:#1d2229; --line:#2c333d; --txt:#d7dde5; --mut:#8a94a3; --ok:#3ecf6e; --bad:#ef5350; --warn:#f5a623; }
+  * { box-sizing:border-box; }
+  body { margin:0; background:var(--bg); color:var(--txt); font:14px/1.45 system-ui, "Segoe UI", sans-serif; }
+  header { padding:16px 20px 8px; }
+  header h1 { margin:0 0 4px; font-size:19px; }
+  header p { margin:0; color:var(--mut); max-width:980px; }
+  .bar { display:flex; gap:10px; flex-wrap:wrap; align-items:center; padding:10px 20px; border-bottom:1px solid var(--line); }
+  .bar code { background:#0d1014; padding:2px 6px; border-radius:4px; }
+  button { background:#2b3440; color:var(--txt); border:1px solid #3a4553; border-radius:6px; padding:6px 12px; cursor:pointer; font:inherit; }
+  button:hover { background:#35404e; }
+  .devices { display:flex; flex-wrap:wrap; gap:18px; padding:18px 20px; align-items:flex-start; }
+  .dev { background:var(--card); border:1px solid var(--line); border-radius:10px; width:330px; overflow:hidden; }
+  .dev.off { opacity:.55; }
+  .dev-head { display:flex; justify-content:space-between; align-items:center; padding:8px 12px; border-bottom:1px solid var(--line); }
+  .dev-head b { font-size:14px; }
+  .role { font-size:12px; color:var(--mut); }
+  .board { position:relative; background:#0f5132; background:linear-gradient(160deg,#0e4a2e,#0a3a24); margin:12px; border-radius:8px; padding:12px 12px 10px; box-shadow:inset 0 0 0 2px #0b2f1d; }
+  .board.gw { background:linear-gradient(160deg,#1d3d63,#122a46); box-shadow:inset 0 0 0 2px #0c1f35; }
+  .tft { display:block; margin:0 auto; background:#000; border:6px solid #b71c1c; border-radius:4px; image-rendering:pixelated; width:240px; height:320px; }
+  .chip { display:flex; justify-content:space-between; align-items:center; margin-top:10px; font:12px ui-monospace, Consolas, monospace; color:#cfd8dc; }
+  .esp { background:#263238; border:1px solid #455a64; border-radius:3px; padding:4px 8px; letter-spacing:1px; }
+  .leds { display:flex; gap:10px; }
+  .led { display:flex; align-items:center; gap:4px; font-size:11px; color:#b0bec5; }
+  .led i { width:9px; height:9px; border-radius:50%; background:#37474f; box-shadow:0 0 0 1px #000 inset; }
+  .led i.on { background:var(--ok); box-shadow:0 0 6px var(--ok); }
+  .led i.err { background:var(--bad); box-shadow:0 0 6px var(--bad); }
+  .led i.blink { background:var(--warn); box-shadow:0 0 6px var(--warn); }
+  .serial { background:#0b0d10; margin:0 12px 12px; border-radius:6px; height:130px; overflow:auto; padding:6px 8px; font:11.5px/1.4 ui-monospace, Consolas, monospace; color:#9fe0a8; white-space:pre-wrap; word-break:break-all; }
+  .ctl { display:flex; gap:8px; padding:0 12px 12px; flex-wrap:wrap; }
+  .switch { position:relative; width:46px; height:24px; }
+  .switch input { display:none; }
+  .switch span { position:absolute; inset:0; background:#455a64; border-radius:12px; cursor:pointer; transition:.2s; }
+  .switch span::after { content:""; position:absolute; left:3px; top:3px; width:18px; height:18px; border-radius:50%; background:#fff; transition:.2s; }
+  .switch input:checked + span { background:var(--ok); }
+  .switch input:checked + span::after { left:25px; }
+  .note { color:var(--mut); padding:0 20px 24px; max-width:980px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>SmartOJT – Mô phỏng thiết bị IoT</h1>
+  <p>Mỗi khung là một thiết bị ảo (ESP32 + màn hình ILI9341 240×320). Mỗi thiết bị có <b>kết nối MQTT riêng</b> tới broker thật trên Internet, dùng <b>đúng topic, định dạng QR và chữ ký HMAC</b> như code ESP32 (<code>mqtt-gateway</code>, <code>mqtt-node</code>), nên có thể trộn với ESP32 thật hoặc Wokwi.</p>
+</header>
+<div class="bar">
+  Broker: <code id="brokerTxt"></code> · Prefix: <code id="prefixTxt"></code>
+  <button id="addKiosk">+ Thêm kiosk</button>
+</div>
+<div class="devices" id="devices"></div>
+<p class="note">Thử: tắt nguồn GATEWAY → các kiosk vẫn giữ mã đến hết lượt 30s (+5s), sau đó báo <b>MAT KET NOI</b> và ẩn QR. Bật lại → kiosk nhận mã mới ngay (tin “retained”). Màn hình gateway đếm số kiosk đang gửi heartbeat.</p>
+
+<script>
+// ===== Cấu hình: PHẢI giống code ESP32 =====
+const BROKER_WS = "wss://broker.hivemq.com:8884/mqtt";  // cùng broker với MQTT_HOST trong code ESP32 (cổng WebSocket)
+const PREFIX    = "smartojt-demo-k7q2";
+const STEP_S    = 30;
+const GRACE_S   = 5;
+const TZ_OFFSET_S = 7 * 3600;
+const ONLINE_TIMEOUT_MS = 8000;
+const SECRETS = {   // chỉ gateway giữ
+  "KIOSK-01": "secret-kiosk-01", "KIOSK-02": "secret-kiosk-02",
+  "KIOSK-03": "secret-kiosk-03", "KIOSK-04": "secret-kiosk-04",
+};
+document.getElementById("brokerTxt").textContent = BROKER_WS;
+document.getElementById("prefixTxt").textContent = PREFIX;
+
+// ===== MQTT 3.1.1 tối giản trên WebSocket =====
+const te = new TextEncoder(), td = new TextDecoder();
+function encLen(n){ const out=[]; do { let b=n%128; n=Math.floor(n/128); if(n>0) b|=128; out.push(b);} while(n>0); return out; }
+function encStr(s){ const b=te.encode(s); return [b.length>>8, b.length&255, ...b]; }
+function packet(type, body){ return new Uint8Array([type, ...encLen(body.length), ...body]); }
+
+class MqttClient {
+  constructor(clientId, onMessage, onState){
+    this.clientId=clientId; this.onMessage=onMessage; this.onState=onState;
+    this.ws=null; this.connected=false; this.buf=new Uint8Array(0); this.pid=1; this.subs=[]; this.closedByUser=false;
+  }
+  connect(){
+    this.closedByUser=false;
+    const ws = this.ws = new WebSocket(BROKER_WS, ["mqtt"]);
+    ws.binaryType="arraybuffer";
+    ws.onopen = () => {
+      const body=[...encStr("MQTT"), 4, 0x02, 0, 30, ...encStr(this.clientId)]; // clean session, keepalive 30s
+      ws.send(packet(0x10, body));
+    };
+    ws.onmessage = e => this._feed(new Uint8Array(e.data));
+    ws.onclose = () => { this.connected=false; clearInterval(this.ping); this.onState(false);
+      if(!this.closedByUser) setTimeout(()=>this.connect(), 3000); };
+    ws.onerror = () => {};
+  }
+  close(){ this.closedByUser=true; if(this.ws){ try{ this.ws.send(new Uint8Array([0xE0,0])); }catch(e){} this.ws.close(); } }
+  subscribe(topic){ this.subs.push(topic); if(this.connected) this._sub(topic); }
+  _sub(topic){ const id=this.pid++; this.ws.send(packet(0x82, [id>>8, id&255, ...encStr(topic), 0])); }
+  publish(topic, msg, retain=false){
+    if(!this.connected) return false;
+    this.ws.send(packet(0x30|(retain?1:0), [...encStr(topic), ...te.encode(msg)])); return true;
+  }
+  _feed(chunk){
+    const b=new Uint8Array(this.buf.length+chunk.length); b.set(this.buf); b.set(chunk,this.buf.length); this.buf=b;
+    while(this.buf.length>=2){
+      let mult=1, len=0, i=1, byte;
+      do { if(i>=this.buf.length) return; byte=this.buf[i++]; len+=(byte&127)*mult; mult*=128; } while(byte&128);
+      if(this.buf.length < i+len) return;
+      const type=this.buf[0], body=this.buf.slice(i, i+len); this.buf=this.buf.slice(i+len);
+      this._handle(type, body);
+    }
+  }
+  _handle(type, body){
+    const t=type>>4;
+    if(t===2){ // CONNACK
+      if(body[1]===0){ this.connected=true; this.onState(true); this.subs.forEach(s=>this._sub(s));
+        this.ping=setInterval(()=>{ try{ this.ws.send(new Uint8Array([0xC0,0])); }catch(e){} }, 20000); }
+    } else if(t===3){ // PUBLISH
+      const qos=(type>>1)&3, tl=(body[0]<<8)|body[1];
+      const topic=td.decode(body.slice(2,2+tl)); let p=2+tl; if(qos>0) p+=2;
+      this.onMessage(topic, td.decode(body.slice(p)));
+    }
+  }
+}
+
+// ===== HMAC-SHA256 giống mbedtls trong ESP32: lấy 8 byte đầu, hex =====
+async function hmacHex(secret, msg){
+  const key = await crypto.subtle.importKey("raw", te.encode(secret), {name:"HMAC", hash:"SHA-256"}, false, ["sign"]);
+  const sig = new Uint8Array(await crypto.subtle.sign("HMAC", key, te.encode(msg)));
+  return [...sig.slice(0,8)].map(x=>x.toString(16).padStart(2,"0")).join("");
+}
+async function qrPayload(id, step){ const base=`OJT|${id}|${step}`; return `${base}|${await hmacHex(SECRETS[id], base)}`; }
+const nowEpoch = () => Math.floor(Date.now()/1000);   // = NTP trên ESP32
+const hhmmss = e => { const l=e+TZ_OFFSET_S; return [Math.floor(l/3600)%24, Math.floor(l/60)%60, l%60].map(x=>String(x).padStart(2,"0")).join(":"); };
+
+// ===== Màn hình ILI9341 ảo =====
+class Screen {
+  constructor(canvas){ this.c=canvas; this.g=canvas.getContext("2d"); canvas.width=240; canvas.height=320; }
+  rect(x,y,w,h,col){ this.g.fillStyle=col; this.g.fillRect(x,y,w,h); }
+  text(x,y,s,size,col){ this.g.fillStyle=col; this.g.font=`${size===2?16:9}px Consolas, monospace`; this.g.textBaseline="top"; this.g.fillText(s,x,y); }
+  header(label,col){ this.rect(0,0,240,34,col); this.text(8,9,label,2,"#fff"); }
+  qr(textStr){
+    const q=qrcode(0,"L"); q.addData(textStr); q.make();
+    const n=q.getModuleCount(), scale=Math.min(6, Math.floor(200/n)), size=n*scale, x0=Math.floor((240-size)/2), y0=50;
+    this.rect(0,34,240,234,"#000"); this.rect(x0-12,y0-12,size+24,size+24,"#fff");
+    for(let y=0;y<n;y++) for(let x=0;x<n;x++) if(q.isDark(y,x)) this.rect(x0+x*scale,y0+y*scale,scale,scale,"#000");
+  }
+  message(l1,l2){ this.rect(0,34,240,234,"#000"); this.text(8,120,l1,2,"#fd8c00"); this.text(8,150,l2,1,"#c6c6c6"); }
+  status(lines){ this.rect(0,268,240,52,"#000"); lines.forEach(([x,y,s,size,col])=>this.text(x,y,s,size,col)); }
+  blank(){ this.rect(0,0,240,320,"#000"); }
+}
+
+// ===== Khung thiết bị chung =====
+let devSeq=0;
+class Device {
+  constructor(id, role){
+    this.id=id; this.role=role; this.power=false; this.mq=null; this.timers=[];
+    const el=this.el=document.createElement("div"); el.className="dev off";
+    el.innerHTML=`
+      <div class="dev-head"><div><b>${role==="gw"?"GATEWAY ":""}${id}</b><div class="role">${role==="gw"?"ESP32 trung tâm – giữ bí mật, phát QR":"ESP32 kiosk – chỉ hiển thị QR"}</div></div>
+        <label class="switch" title="Nguồn"><input type="checkbox"><span></span></label></div>
+      <div class="board ${role}"><canvas class="tft"></canvas>
+        <div class="chip"><span class="esp">ESP32-WROOM</span>
+          <span class="leds"><span class="led"><i data-l="pwr"></i>PWR</span><span class="led"><i data-l="wifi"></i>Wi-Fi</span><span class="led"><i data-l="mqtt"></i>MQTT</span></span></div></div>
+      <div class="serial"></div>`;
+    this.scr=new Screen(el.querySelector("canvas")); this.scr.blank();
+    this.serial=el.querySelector(".serial");
+    el.querySelector("input").addEventListener("change", e=> e.target.checked ? this.on() : this.off());
+    document.getElementById("devices").appendChild(el);
+  }
+  led(name, state){ const i=this.el.querySelector(`[data-l=${name}]`); i.className = state||""; }
+  log(s){ const t=new Date().toLocaleTimeString("vi-VN"); this.serial.textContent += `[${t}] ${s}\n`; this.serial.scrollTop=1e9; }
+  every(ms, fn){ this.timers.push(setInterval(fn, ms)); }
+  on(){
+    this.power=true; this.el.classList.remove("off"); this.el.querySelector("input").checked=true;
+    this.led("pwr","on"); this.led("wifi","blink"); this.serial.textContent="";
+    this.log("ets Jul 29 2019 12:21:46 · rst:0x1 (POWERON_RESET)");
+    this.boot();
+    setTimeout(()=>{ if(!this.power) return; this.led("wifi","on"); this.log("Wi-Fi: da ket noi");
+      this.mq = new MqttClient(`ojt-sim-${this.id}-${Math.random().toString(16).slice(2,8)}`,
+        (t,m)=>this.onMqtt(t,m), ok=>{ if(!this.power) return; this.led("mqtt", ok?"on":"err"); this.log(ok?"MQTT: da ket noi broker":"MQTT: mat ket noi, thu lai..."); if(ok) this.onConnected(); });
+      this.subscribeTopics(); this.mq.connect();
+    }, 800);
+  }
+  off(){
+    this.power=false; this.el.classList.add("off"); this.el.querySelector("input").checked=false;
+    this.timers.forEach(clearInterval); this.timers=[];
+    if(this.mq){ this.mq.close(); this.mq=null; }
+    ["pwr","wifi","mqtt"].forEach(l=>this.led(l,"")); this.scr.blank();
+    this.reset && this.reset();
+  }
+}
+
+// ===== GATEWAY: giống mqtt-gateway/sketch.ino =====
+class Gateway extends Device {
+  constructor(){ super("KIOSK-01","gw"); this.lastSeen={}; }
+  reset(){ this.lastStep=0; this.publishedStep=0; this.lastSeen={}; }
+  boot(){
+    this.reset(); this.scr.header("GATEWAY KIOSK-01","#007b00");
+    this.log("RTC: OK");
+    this.every(200, ()=>this.loop());
+  }
+  subscribeTopics(){ this.mq.subscribe(`${PREFIX}/hb/+`); }
+  onConnected(){ this.publishedStep=0; }
+  onMqtt(topic){
+    const id=topic.slice(`${PREFIX}/hb/`.length);
+    if(!(id in SECRETS)) return;
+    if(!this.lastSeen[id] || Date.now()-this.lastSeen[id] > ONLINE_TIMEOUT_MS) this.log("Kiosk online: "+id);
+    this.lastSeen[id]=Date.now();
+  }
+  online(){ return Object.entries(this.lastSeen).filter(([id,t])=>id!=="KIOSK-01" && Date.now()-t<ONLINE_TIMEOUT_MS).length; }
+  async loop(){
+    if(this.busy) return; this.busy=true;
+    try {
+      const e=nowEpoch(), step=Math.floor(e/STEP_S);
+      if(step!==this.lastStep){ this.lastStep=step; const p=await qrPayload("KIOSK-01",step); if(!this.power) return;
+        this.scr.qr(p); this.log("QR KIOSK-01: "+p); }
+      if(this.mq && this.mq.connected && this.publishedStep!==step){
+        for(const id of Object.keys(SECRETS)) this.mq.publish(`${PREFIX}/qr/${id}`, `${await qrPayload(id,step)}\n${e}`, true);
+        this.publishedStep=step; this.log(`Da gui QR buoc ${step} cho ${Object.keys(SECRETS).length} kiosk`);
+      }
+      const ok=this.mq&&this.mq.connected;
+      this.scr.status([[8,272,`${hhmmss(e)}  ${STEP_S-e%STEP_S}s `,2,"#fff"],
+        [8,296,ok?"MQTT OK":"MQTT mat ket noi",1,ok?"#07ff00":"#ff0000"],
+        [100,296,`Kiosk online: ${this.online()}`,1,"#ffe000"],
+        [8,308,"Wi-Fi OK",1,"#07ff00"]]);
+    } finally { this.busy=false; }
+  }
+}
+
+// ===== KIOSK: giống mqtt-node/sketch.ino =====
+class Kiosk extends Device {
+  constructor(id){ super(id,"node"); }
+  reset(){ this.cur=""; this.rxStep=0; this.rxEpoch=0; this.rxAt=0; this.qrShown=false; }
+  boot(){
+    this.reset(); this.scr.header("SmartOJT "+this.id,"#000080");
+    this.scr.message("Dang tim gateway","Cho ma QR tu ESP32 trung tam");
+    this.log(this.id+" khoi dong");
+    this.every(2000, ()=>{ if(this.mq&&this.mq.connected) this.mq.publish(`${PREFIX}/hb/${this.id}`,"1"); });
+    this.every(250, ()=>this.loop());
+  }
+  subscribeTopics(){ this.mq.subscribe(`${PREFIX}/qr/${this.id}`); }
+  onConnected(){ this.log("Cho ma QR tu gateway..."); }
+  onMqtt(topic, body){
+    const nl=body.indexOf("\n"); if(nl<0) return;
+    const qr=body.slice(0,nl), epoch=parseInt(body.slice(nl+1)), step=Math.floor(epoch/STEP_S);
+    if(Math.floor(nowEpoch()/STEP_S) > step+1){ this.log("Bo qua ma QR cu: "+qr); return; }
+    this.rxEpoch=epoch; this.rxAt=Date.now(); this.rxStep=step;
+    if(qr!==this.cur){ this.cur=qr; this.scr.qr(qr); this.qrShown=true; this.log("QR moi tu gateway: "+qr); }
+  }
+  loop(){
+    const e=nowEpoch();
+    if(this.qrShown && e > (this.rxStep+1)*STEP_S + GRACE_S){
+      this.qrShown=false; this.cur="";
+      this.scr.message("MAT KET NOI","Ma QR het han, cho gateway gui ma moi");
+      this.log("Ma QR het han, khong co ma moi -> an QR");
+    }
+    const ok=this.mq&&this.mq.connected;
+    this.scr.status([[8,272, this.qrShown?`${hhmmss(e)}  ${STEP_S-e%STEP_S}s `:"--:--:--",2,"#fff"],
+      [8,296,"Wi-Fi OK",1,"#07ff00"],
+      [8,308, !ok?"Chua ket noi MQTT":(this.qrShown?"Gateway OK":"MQTT OK, cho gateway"),1, ok&&this.qrShown?"#07ff00":(ok?"#ffe000":"#ff0000")]]);
+  }
+}
+
+// ===== Dựng 1 gateway + 2 kiosk =====
+const devices = { gw: new Gateway(), k2: new Kiosk("KIOSK-02"), k3: new Kiosk("KIOSK-03") };
+window.devices = devices;
+devices.gw.on(); setTimeout(()=>devices.k2.on(), 600); setTimeout(()=>devices.k3.on(), 1200);
+let nextKiosk = 4;
+document.getElementById("addKiosk").onclick = () => {
+  if(nextKiosk>4){ alert("Gateway hiện chỉ có bí mật cho KIOSK-01..04"); return; }
+  const k = new Kiosk("KIOSK-0"+nextKiosk++); devices["k"+(nextKiosk-1)] = k; k.on();
+};
+window.qrPayload = qrPayload;
+</script>
+</body>
+</html>

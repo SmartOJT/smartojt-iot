@@ -1,0 +1,17 @@
+# SmartOJT: 2 ESP32 trong 1 mo phong (Wokwi for VS Code / Antigravity >= 5.0.0)
+# Board dau tien trong diagram.json (gw) so huu Serial Monitor.
+# Doc Serial cua tung board tu may tinh: telnet localhost 4000 (gateway) / 4001 (kiosk).
+[wokwi]
+version = 1
+
+[[mcu]]
+part = 'gw'
+firmware = 'build/gateway/gateway.ino.merged.bin'
+elf = 'build/gateway/gateway.ino.elf'
+rfc2217ServerPort = 4000
+
+[[mcu]]
+part = 'kiosk'
+firmware = 'build/kiosk2/kiosk.ino.merged.bin'
+elf = 'build/kiosk2/kiosk.ino.elf'
+rfc2217ServerPort = 4001

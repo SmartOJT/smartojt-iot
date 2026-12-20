@@ -1,0 +1,147 @@
+== B1+B2: cho moi kiosk nhan 2 ma lien tiep ==
+GATEWAY | [GW] QR KIOSK-01: OJT|KIOSK-01|59927250|f311bb634ae9c878
+GATEWAY | [GW] gui KIOSK-02: OJT|KIOSK-02|59927250|9845f6a315bbd677
+GATEWAY | [GW] gui KIOSK-03: OJT|KIOSK-03|59927250|28160da74d704347
+GATEWAY | [GW] gui KIOSK-04: OJT|KIOSK-04|59927250|1b7be7d68fa7c2af
+KIOSK-02| [KIOSK-02] trang thai Wi-Fi: 6 (3=da vao, 6=mat ket noi, 1=khong thay mang)
+GATEWAY | [GW] So thiet bi dang vao Wi-Fi SmartOJT-NET: 1
+KIOSK-02| [KIOSK-02] Da vao Wi-Fi SmartOJT-NET, IP 192.168.4.12
+GATEWAY | [GW] Kiosk online: KIOSK-02 (IP 192.168.4.12)
+KIOSK-02| [KIOSK-02] trung tam da tra loi qua UDP
+KIOSK-02| [KIOSK-02] QR moi tu gateway: OJT|KIOSK-02|59927250|9845f6a315bbd677
+GATEWAY | [GW] QR KIOSK-01: OJT|KIOSK-01|59927251|2948600432fd4dc8
+GATEWAY | [GW] gui KIOSK-02: OJT|KIOSK-02|59927251|09f2c320f2b4b678
+GATEWAY | [GW] gui KIOSK-03: OJT|KIOSK-03|59927251|f7b41b4c779df976
+GATEWAY | [GW] gui KIOSK-04: OJT|KIOSK-04|59927251|cdef789e04314aec
+GATEWAY | [GW] QR KIOSK-01: OJT|KIOSK-01|59927252|8f1462a28db603fd
+GATEWAY | [GW] gui KIOSK-02: OJT|KIOSK-02|59927252|735f84fe1108f09b
+GATEWAY | [GW] gui KIOSK-03: OJT|KIOSK-03|59927252|8e9c8f0f29cf591f
+GATEWAY | [GW] gui KIOSK-04: OJT|KIOSK-04|59927252|06d4cf694b9a438f
+GATEWAY | [GW] Kiosk online: KIOSK-02 (IP 192.168.4.12)
+KIOSK-02| [KIOSK-02] QR moi tu gateway: OJT|KIOSK-02|59927252|735f84fe1108f09b
+   -> [DAT] KIOSK-02 hien QR ['OJT|KIOSK-02|59927250|9845f6a315bbd677', 'OJT|KIOSK-02|59927252|735f84fe1108f09b']
+   -> [DAT] KIOSK-02 chi nhan ma co ID cua chinh no 
+   -> [DAT] KIOSK-02 ma co HMAC dung 
+   -> [DAT] KIOSK-02 ma doi theo luot 30s 
+
+== B3: TAT gateway ==
+GATEWAY | [GW] TAT GATEWAY (mo phong mat nguon) - ngung phat Wi-Fi
+KIOSK-02| [KIOSK-02] Mat Wi-Fi SmartOJT-NET
+KIOSK-02| [KIOSK-02] trang thai Wi-Fi: 6 (3=da vao, 6=mat ket noi, 1=khong thay mang)
+KIOSK-02| [KIOSK-02] trang thai Wi-Fi: 6 (3=da vao, 6=mat ket noi, 1=khong thay mang)
+KIOSK-02| [KIOSK-02] trang thai Wi-Fi: 6 (3=da vao, 6=mat ket noi, 1=khong thay mang)
+KIOSK-02| [KIOSK-02] trang thai Wi-Fi: 6 (3=da vao, 6=mat ket noi, 1=khong thay mang)
+KIOSK-02| [KIOSK-02] trang thai Wi-Fi: 6 (3=da vao, 6=mat ket noi, 1=khong thay mang)
+KIOSK-02| [KIOSK-02] trang thai Wi-Fi: 6 (3=da vao, 6=mat ket noi, 1=khong thay mang)
+KIOSK-02| [KIOSK-02] Ma QR het han, khong co ma moi -> an QR
+KIOSK-02| [KIOSK-02] trang thai Wi-Fi: 6 (3=da vao, 6=mat ket noi, 1=khong thay mang)
+KIOSK-02| [KIOSK-02] trang thai Wi-Fi: 6 (3=da vao, 6=mat ket noi, 1=khong thay mang)
+KIOSK-02| [KIOSK-02] trang thai Wi-Fi: 6 (3=da vao, 6=mat ket noi, 1=khong thay mang)
+KIOSK-02| [KIOSK-02] trang thai Wi-Fi: 6 (3=da vao, 6=mat ket noi, 1=khong thay mang)
+KIOSK-02| [KIOSK-02] trang thai Wi-Fi: 6 (3=da vao, 6=mat ket noi, 1=khong thay mang)
+KIOSK-02| [KIOSK-02] trang thai Wi-Fi: 6 (3=da vao, 6=mat ket noi, 1=khong thay mang)
+KIOSK-02| [KIOSK-02] trang thai Wi-Fi: 6 (3=da vao, 6=mat ket noi, 1=khong thay mang)
+KIOSK-02| [KIOSK-02] trang thai Wi-Fi: 6 (3=da vao, 6=mat ket noi, 1=khong thay mang)
+KIOSK-02| [KIOSK-02] trang thai Wi-Fi: 6 (3=da vao, 6=mat ket noi, 1=khong thay mang)
+KIOSK-02| [KIOSK-02] trang thai Wi-Fi: 6 (3=da vao, 6=mat ket noi, 1=khong thay mang)
+KIOSK-02| [KIOSK-02] trang thai Wi-Fi: 6 (3=da vao, 6=mat ket noi, 1=khong thay mang)
+KIOSK-02| [KIOSK-02] trang thai Wi-Fi: 6 (3=da vao, 6=mat ket noi, 1=khong thay mang)
+KIOSK-02| [KIOSK-02] trang thai Wi-Fi: 6 (3=da vao, 6=mat ket noi, 1=khong thay mang)
+KIOSK-02| [KIOSK-02] trang thai Wi-Fi: 6 (3=da vao, 6=mat ket noi, 1=khong thay mang)
+KIOSK-02| [KIOSK-02] trang thai Wi-Fi: 6 (3=da vao, 6=mat ket noi, 1=khong thay mang)
+KIOSK-02| [KIOSK-02] trang thai Wi-Fi: 6 (3=da vao, 6=mat ket noi, 1=khong thay mang)
+KIOSK-02| [KIOSK-02] trang thai Wi-Fi: 6 (3=da vao, 6=mat ket noi, 1=khong thay mang)
+KIOSK-02| [KIOSK-02] trang thai Wi-Fi: 6 (3=da vao, 6=mat ket noi, 1=khong thay mang)
+KIOSK-02| [KIOSK-02] trang thai Wi-Fi: 6 (3=da vao, 6=mat ket noi, 1=khong thay mang)
+KIOSK-02| [KIOSK-02] trang thai Wi-Fi: 6 (3=da vao, 6=mat ket noi, 1=khong thay mang)
+KIOSK-02| [KIOSK-02] trang thai Wi-Fi: 6 (3=da vao, 6=mat ket noi, 1=khong thay mang)
+KIOSK-02| [KIOSK-02] trang thai Wi-Fi: 6 (3=da vao, 6=mat ket noi, 1=khong thay mang)
+KIOSK-02| [KIOSK-02] trang thai Wi-Fi: 6 (3=da vao, 6=mat ket noi, 1=khong thay mang)
+KIOSK-02| [KIOSK-02] trang thai Wi-Fi: 6 (3=da vao, 6=mat ket noi, 1=khong thay mang)
+KIOSK-02| [KIOSK-02] trang thai Wi-Fi: 6 (3=da vao, 6=mat ket noi, 1=khong thay mang)
+KIOSK-02| [KIOSK-02] trang thai Wi-Fi: 6 (3=da vao, 6=mat ket noi, 1=khong thay mang)
+KIOSK-02| [KIOSK-02] trang thai Wi-Fi: 6 (3=da vao, 6=mat ket noi, 1=khong thay mang)
+KIOSK-02| [KIOSK-02] trang thai Wi-Fi: 6 (3=da vao, 6=mat ket noi, 1=khong thay mang)
+KIOSK-02| [KIOSK-02] trang thai Wi-Fi: 6 (3=da vao, 6=mat ket noi, 1=khong thay mang)
+KIOSK-02| [KIOSK-02] trang thai Wi-Fi: 6 (3=da vao, 6=mat ket noi, 1=khong thay mang)
+KIOSK-02| [KIOSK-02] trang thai Wi-Fi: 6 (3=da vao, 6=mat ket noi, 1=khong thay mang)
+KIOSK-02| [KIOSK-02] trang thai Wi-Fi: 6 (3=da vao, 6=mat ket noi, 1=khong thay mang)
+KIOSK-02| [KIOSK-02] trang thai Wi-Fi: 6 (3=da vao, 6=mat ket noi, 1=khong thay mang)
+KIOSK-02| [KIOSK-02] trang thai Wi-Fi: 6 (3=da vao, 6=mat ket noi, 1=khong thay mang)
+KIOSK-02| [KIOSK-02] trang thai Wi-Fi: 6 (3=da vao, 6=mat ket noi, 1=khong thay mang)
+KIOSK-02| [KIOSK-02] trang thai Wi-Fi: 6 (3=da vao, 6=mat ket noi, 1=khong thay mang)
+KIOSK-02| [KIOSK-02] trang thai Wi-Fi: 6 (3=da vao, 6=mat ket noi, 1=khong thay mang)
+   -> [DAT] KIOSK-02 tu an QR khi mat gateway (sau 47s that)
+   -> [DAT] khong kiosk nao nhan ma khi gateway tat []
+
+== B4: BAT lai gateway ==
+GATEWAY | [GW] BAT GATEWAY - phat Wi-Fi lai
+GATEWAY | [GW] Phat Wi-Fi SmartOJT-NET: OK, IP 192.168.4.1
+GATEWAY | [GW] So thiet bi dang vao Wi-Fi SmartOJT-NET: 0
+KIOSK-02| [KIOSK-02] trang thai Wi-Fi: 6 (3=da vao, 6=mat ket noi, 1=khong thay mang)
+GATEWAY | [GW] QR KIOSK-01: OJT|KIOSK-01|59927262|82680968c6567a9b
+GATEWAY | [GW] gui KIOSK-02: OJT|KIOSK-02|59927262|dfea4a0f1ed440ef
+GATEWAY | [GW] gui KIOSK-03: OJT|KIOSK-03|59927262|0fdcd0f7183cbd5f
+GATEWAY | [GW] gui KIOSK-04: OJT|KIOSK-04|59927262|46b1b07d0b71ecad
+GATEWAY | [GW] So thiet bi dang vao Wi-Fi SmartOJT-NET: 1
+KIOSK-02| [KIOSK-02] Da vao Wi-Fi SmartOJT-NET, IP 192.168.4.12
+GATEWAY | [GW] QR KIOSK-01: OJT|KIOSK-01|59927263|5d60f7029e76a548
+GATEWAY | [GW] gui KIOSK-02: OJT|KIOSK-02|59927263|1f85620483799377
+GATEWAY | [GW] gui KIOSK-03: OJT|KIOSK-03|59927263|c8a28b8373cbbedc
+GATEWAY | [GW] gui KIOSK-04: OJT|KIOSK-04|59927263|cf995e93efd9c243
+GATEWAY | [GW] Kiosk online: KIOSK-02 (IP 192.168.4.12)
+KIOSK-02| [KIOSK-02] QR moi tu gateway: OJT|KIOSK-02|59927263|1f85620483799377
+GATEWAY | [GW] QR KIOSK-01: OJT|KIOSK-01|59927264|9f30de6fd81315db
+GATEWAY | [GW] gui KIOSK-02: OJT|KIOSK-02|59927264|263fd7af21dffbfd
+GATEWAY | [GW] gui KIOSK-03: OJT|KIOSK-03|59927264|bfec2b472296a761
+GATEWAY | [GW] gui KIOSK-04: OJT|KIOSK-04|59927264|4a6e23e5434d5088
+GATEWAY | [GW] Kiosk online: KIOSK-02 (IP 192.168.4.12)
+KIOSK-02| [KIOSK-02] QR moi tu gateway: OJT|KIOSK-02|59927264|263fd7af21dffbfd
+GATEWAY | [GW] QR KIOSK-01: OJT|KIOSK-01|59927265|d6980a32f17bb93f
+GATEWAY | [GW] gui KIOSK-02: OJT|KIOSK-02|59927265|a794526af11581a3
+GATEWAY | [GW] gui KIOSK-03: OJT|KIOSK-03|59927265|e2a96efface65ef3
+GATEWAY | [GW] gui KIOSK-04: OJT|KIOSK-04|59927265|9ef850ac2fb7bc72
+KIOSK-02| [KIOSK-02] QR moi tu gateway: OJT|KIOSK-02|59927265|a794526af11581a3
+GATEWAY | [GW] QR KIOSK-01: OJT|KIOSK-01|59927266|be0a5c990899369a
+GATEWAY | [GW] gui KIOSK-02: OJT|KIOSK-02|59927266|ebb4cca5a991dc96
+GATEWAY | [GW] gui KIOSK-03: OJT|KIOSK-03|59927266|7cb53059cf4de913
+GATEWAY | [GW] gui KIOSK-04: OJT|KIOSK-04|59927266|479f99aeb60cc908
+KIOSK-02| [KIOSK-02] QR moi tu gateway: OJT|KIOSK-02|59927266|ebb4cca5a991dc96
+GATEWAY | [GW] QR KIOSK-01: OJT|KIOSK-01|59927267|09dd410f126e9b39
+GATEWAY | [GW] gui KIOSK-02: OJT|KIOSK-02|59927267|cfed00b0430b49ab
+GATEWAY | [GW] gui KIOSK-03: OJT|KIOSK-03|59927267|3e722ab6446ad575
+GATEWAY | [GW] gui KIOSK-04: OJT|KIOSK-04|59927267|d610297e67b4a216
+KIOSK-02| [KIOSK-02] QR moi tu gateway: OJT|KIOSK-02|59927267|cfed00b0430b49ab
+GATEWAY | [GW] QR KIOSK-01: OJT|KIOSK-01|59927268|58265ff7e56cbc0b
+GATEWAY | [GW] gui KIOSK-02: OJT|KIOSK-02|59927268|0546d62f2e77cdaa
+GATEWAY | [GW] gui KIOSK-03: OJT|KIOSK-03|59927268|d3677a070ed853ef
+GATEWAY | [GW] gui KIOSK-04: OJT|KIOSK-04|59927268|7329b6e0ec7aad3d
+KIOSK-02| [KIOSK-02] QR moi tu gateway: OJT|KIOSK-02|59927268|0546d62f2e77cdaa
+GATEWAY | [GW] QR KIOSK-01: OJT|KIOSK-01|59927269|209d70f955871727
+GATEWAY | [GW] gui KIOSK-02: OJT|KIOSK-02|59927269|3e4af05eb2881069
+GATEWAY | [GW] gui KIOSK-03: OJT|KIOSK-03|59927269|7da4d749556e0f84
+GATEWAY | [GW] gui KIOSK-04: OJT|KIOSK-04|59927269|d32247ba6221c4d1
+KIOSK-02| [KIOSK-02] QR moi tu gateway: OJT|KIOSK-02|59927269|3e4af05eb2881069
+GATEWAY | [GW] QR KIOSK-01: OJT|KIOSK-01|59927270|3f5b2d4c7d84d81f
+GATEWAY | [GW] gui KIOSK-02: OJT|KIOSK-02|59927270|994a0ae8a5386737
+GATEWAY | [GW] gui KIOSK-03: OJT|KIOSK-03|59927270|d00a20656007062c
+GATEWAY | [GW] gui KIOSK-04: OJT|KIOSK-04|59927270|0a4cba7106f1c58f
+   -> [DAT] KIOSK-02 co QR moi sau khi bat lai (sau 31s that)
+   -> [DAT] KIOSK-02 ma moi HMAC dung 
+   -> [DAT] gateway thay ca 2 kiosk online lai ['KIOSK-02']
+   -> [DAT] KIOSK-02 moi ma hien len deu dung la ma gateway da gui 
+
+=== KET QUA ===
+  [DAT] KIOSK-02 hien QR
+  [DAT] KIOSK-02 chi nhan ma co ID cua chinh no
+  [DAT] KIOSK-02 ma co HMAC dung
+  [DAT] KIOSK-02 ma doi theo luot 30s
+  [DAT] KIOSK-02 tu an QR khi mat gateway
+  [DAT] khong kiosk nao nhan ma khi gateway tat
+  [DAT] KIOSK-02 co QR moi sau khi bat lai
+  [DAT] KIOSK-02 ma moi HMAC dung
+  [DAT] gateway thay ca 2 kiosk online lai
+  [DAT] KIOSK-02 moi ma hien len deu dung la ma gateway da gui
+
+10/10 muc DAT
+exit 0

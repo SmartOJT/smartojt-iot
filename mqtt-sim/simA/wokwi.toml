@@ -1,0 +1,15 @@
+# Mo phong A: ESP32 trung tam (gw) + KIOSK-02, noi Wi-Fi Wokwi-GUEST -> MQTT
+[wokwi]
+version = 1
+
+[[mcu]]
+part = 'gw'
+firmware = 'build/gateway/gateway.ino.merged.bin'
+elf = 'build/gateway/gateway.ino.elf'
+rfc2217ServerPort = 4000
+
+[[mcu]]
+part = 'kiosk'
+firmware = 'build/kiosk2/kiosk.ino.merged.bin'
+elf = 'build/kiosk2/kiosk.ino.elf'
+rfc2217ServerPort = 4001

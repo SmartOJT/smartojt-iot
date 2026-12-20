@@ -1,0 +1,27 @@
+{
+  "version": 1,
+  "author": "SmartOJT",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-ili9341", "id": "lcd", "top": -60, "left": 200, "attrs": {} },
+    { "type": "wokwi-ds1307", "id": "rtc", "top": 260, "left": 220, "attrs": {} }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+    [ "lcd:VCC", "esp:3V3", "red", [] ],
+    [ "lcd:GND", "esp:GND.1", "black", [] ],
+    [ "lcd:SCK", "esp:14", "green", [] ],
+    [ "lcd:MOSI", "esp:13", "blue", [] ],
+    [ "lcd:CS", "esp:15", "orange", [] ],
+    [ "lcd:D/C", "esp:27", "violet", [] ],
+    [ "lcd:RST", "esp:33", "gray", [] ],
+    [ "lcd:LED", "esp:32", "yellow", [] ],
+    [ "rtc:5V", "esp:3V3", "red", [] ],
+    [ "rtc:GND", "esp:GND.2", "black", [] ],
+    [ "rtc:SDA", "esp:21", "green", [] ],
+    [ "rtc:SCL", "esp:22", "blue", [] ]
+  ],
+  "dependencies": {}
+}

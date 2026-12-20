@@ -1,0 +1,72 @@
+== B1+B2: cho moi kiosk nhan 2 ma lien tiep ==
+GATEWAY | [GW] QR KIOSK-01: OJT|KIOSK-01|59926260|c07f7022a096ce94
+GATEWAY | [GW] gui KIOSK-02: OJT|KIOSK-02|59926260|8d44a5f6956f79b3
+GATEWAY | [GW] gui KIOSK-03: OJT|KIOSK-03|59926260|89878c78ee22018b
+GATEWAY | [GW] gui KIOSK-04: OJT|KIOSK-04|59926260|28ac1ed976ab8620
+KIOSK-03| [KIOSK-03] QR moi tu gateway: OJT|KIOSK-03|59926260|89878c78ee22018b
+KIOSK-02| [KIOSK-02] QR moi tu gateway: OJT|KIOSK-02|59926260|8d44a5f6956f79b3
+GATEWAY | [GW] QR KIOSK-01: OJT|KIOSK-01|59926261|386132c36ec0eb89
+GATEWAY | [GW] gui KIOSK-02: OJT|KIOSK-02|59926261|ad0fe198f5dd5d58
+GATEWAY | [GW] gui KIOSK-03: OJT|KIOSK-03|59926261|3c998e27ff384366
+GATEWAY | [GW] gui KIOSK-04: OJT|KIOSK-04|59926261|77bb41a13268d1ff
+KIOSK-02| [KIOSK-02] QR moi tu gateway: OJT|KIOSK-02|59926261|ad0fe198f5dd5d58
+KIOSK-03| [KIOSK-03] QR moi tu gateway: OJT|KIOSK-03|59926261|3c998e27ff384366
+   -> [DAT] KIOSK-02 hien QR ['OJT|KIOSK-02|59926260|8d44a5f6956f79b3', 'OJT|KIOSK-02|59926261|ad0fe198f5dd5d58']
+   -> [DAT] KIOSK-02 chi nhan ma co ID cua chinh no 
+   -> [DAT] KIOSK-02 ma co HMAC dung 
+   -> [DAT] KIOSK-02 ma khop voi ma gateway gui 
+   -> [DAT] KIOSK-02 ma doi theo luot 30s 
+   -> [DAT] KIOSK-03 hien QR ['OJT|KIOSK-03|59926260|89878c78ee22018b', 'OJT|KIOSK-03|59926261|3c998e27ff384366']
+   -> [DAT] KIOSK-03 chi nhan ma co ID cua chinh no 
+   -> [DAT] KIOSK-03 ma co HMAC dung 
+   -> [DAT] KIOSK-03 ma khop voi ma gateway gui 
+   -> [DAT] KIOSK-03 ma doi theo luot 30s 
+   -> [DAT] 2 kiosk co ma KHAC nhau trong cung luot 
+
+== B3: TAT gateway ==
+GATEWAY | [GW] TAT GATEWAY (mo phong mat nguon) - ngung phat ma
+KIOSK-02| [KIOSK-02] Ma QR het han, khong co ma moi -> an QR
+KIOSK-03| [KIOSK-03] Ma QR het han, khong co ma moi -> an QR
+   -> [DAT] KIOSK-02 tu an QR khi mat gateway (sau 87s that)
+   -> [DAT] KIOSK-03 tu an QR khi mat gateway (sau 87s that)
+   -> [DAT] khong kiosk nao nhan ma khi gateway tat []
+
+== B4: BAT lai gateway ==
+GATEWAY | [GW] BAT GATEWAY - phat ma lai
+GATEWAY | [GW] MQTT: da ket noi broker
+GATEWAY | [GW] QR KIOSK-01: OJT|KIOSK-01|59926262|dd0800f62d42fe12
+GATEWAY | [GW] gui KIOSK-02: OJT|KIOSK-02|59926262|d7fe9f46c157da28
+GATEWAY | [GW] gui KIOSK-03: OJT|KIOSK-03|59926262|c5029924f812b389
+GATEWAY | [GW] gui KIOSK-04: OJT|KIOSK-04|59926262|98228110ab5900f4
+GATEWAY | [GW] Kiosk online: KIOSK-03
+KIOSK-03| [KIOSK-03] QR moi tu gateway: OJT|KIOSK-03|59926262|c5029924f812b389
+KIOSK-02| [KIOSK-02] QR moi tu gateway: OJT|KIOSK-02|59926262|d7fe9f46c157da28
+GATEWAY | [GW] Kiosk online: KIOSK-02
+   -> [DAT] KIOSK-02 co QR moi sau khi bat lai (sau 14s that)
+   -> [DAT] KIOSK-02 ma moi HMAC dung 
+   -> [DAT] KIOSK-03 co QR moi sau khi bat lai (sau 13s that)
+   -> [DAT] KIOSK-03 ma moi HMAC dung 
+   -> [DAT] gateway thay ca 2 kiosk online lai ['KIOSK-02', 'KIOSK-03']
+
+=== KET QUA ===
+  [DAT] KIOSK-02 hien QR
+  [DAT] KIOSK-02 chi nhan ma co ID cua chinh no
+  [DAT] KIOSK-02 ma co HMAC dung
+  [DAT] KIOSK-02 ma khop voi ma gateway gui
+  [DAT] KIOSK-02 ma doi theo luot 30s
+  [DAT] KIOSK-03 hien QR
+  [DAT] KIOSK-03 chi nhan ma co ID cua chinh no
+  [DAT] KIOSK-03 ma co HMAC dung
+  [DAT] KIOSK-03 ma khop voi ma gateway gui
+  [DAT] KIOSK-03 ma doi theo luot 30s
+  [DAT] 2 kiosk co ma KHAC nhau trong cung luot
+  [DAT] KIOSK-02 tu an QR khi mat gateway
+  [DAT] KIOSK-03 tu an QR khi mat gateway
+  [DAT] khong kiosk nao nhan ma khi gateway tat
+  [DAT] KIOSK-02 co QR moi sau khi bat lai
+  [DAT] KIOSK-02 ma moi HMAC dung
+  [DAT] KIOSK-03 co QR moi sau khi bat lai
+  [DAT] KIOSK-03 ma moi HMAC dung
+  [DAT] gateway thay ca 2 kiosk online lai
+
+19/19 muc DAT

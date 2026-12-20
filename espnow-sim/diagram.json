@@ -1,0 +1,39 @@
+{
+  "version": 1,
+  "author": "SmartOJT",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "gw", "top": 0, "left": 0, "attrs": {} },
+    { "type": "board-esp32-devkit-c-v4", "id": "kiosk", "top": 0, "left": 520, "attrs": {} },
+    { "type": "wokwi-ili9341", "id": "lcd1", "top": -60, "left": 200, "attrs": {} },
+    { "type": "wokwi-ili9341", "id": "lcd2", "top": -60, "left": 720, "attrs": {} },
+    { "type": "wokwi-ds1307", "id": "rtc", "top": 270, "left": 200, "attrs": {} }
+  ],
+  "connections": [
+    [ "gw:TX", "$serialMonitor:RX", "", [] ],
+    [ "gw:RX", "$serialMonitor:TX", "", [] ],
+
+    [ "lcd1:VCC", "gw:3V3", "red", [] ],
+    [ "lcd1:GND", "gw:GND.1", "black", [] ],
+    [ "lcd1:SCK", "gw:14", "green", [] ],
+    [ "lcd1:MOSI", "gw:13", "blue", [] ],
+    [ "lcd1:CS", "gw:15", "orange", [] ],
+    [ "lcd1:D/C", "gw:27", "violet", [] ],
+    [ "lcd1:RST", "gw:33", "gray", [] ],
+    [ "lcd1:LED", "gw:32", "yellow", [] ],
+    [ "rtc:5V", "gw:3V3", "red", [] ],
+    [ "rtc:GND", "gw:GND.2", "black", [] ],
+    [ "rtc:SDA", "gw:21", "green", [] ],
+    [ "rtc:SCL", "gw:22", "blue", [] ],
+
+    [ "lcd2:VCC", "kiosk:3V3", "red", [] ],
+    [ "lcd2:GND", "kiosk:GND.1", "black", [] ],
+    [ "lcd2:SCK", "kiosk:14", "green", [] ],
+    [ "lcd2:MOSI", "kiosk:13", "blue", [] ],
+    [ "lcd2:CS", "kiosk:15", "orange", [] ],
+    [ "lcd2:D/C", "kiosk:27", "violet", [] ],
+    [ "lcd2:RST", "kiosk:33", "gray", [] ],
+    [ "lcd2:LED", "kiosk:32", "yellow", [] ]
+  ],
+  "dependencies": {}
+}

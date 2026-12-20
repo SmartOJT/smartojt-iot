@@ -66,3 +66,10 @@ vcpkg_installed/
 # test output & cache
 Testing/
 .cache/
+
+# --- SmartOJT IoT ---
+# Cong cu tai ve (arduino-cli, thu vien) - cai lai theo README
+tools/
+# Thu muc tam khi bien dich
+.tmp/
+__pycache__/

@@ -1,0 +1,84 @@
+{
+  "version": 1,
+  "author": "SmartOJT",
+  "editor": "wokwi",
+  "parts": [
+    {
+      "type": "board-esp32-devkit-c-v4",
+      "id": "kiosk3",
+      "top": 0,
+      "left": 0,
+      "attrs": {}
+    },
+    {
+      "type": "wokwi-ili9341",
+      "id": "lcd3",
+      "top": -60,
+      "left": 200,
+      "attrs": {}
+    }
+  ],
+  "connections": [
+    [
+      "kiosk3:TX",
+      "$serialMonitor:RX",
+      "",
+      []
+    ],
+    [
+      "kiosk3:RX",
+      "$serialMonitor:TX",
+      "",
+      []
+    ],
+    [
+      "lcd3:VCC",
+      "kiosk3:3V3",
+      "red",
+      []
+    ],
+    [
+      "lcd3:GND",
+      "kiosk3:GND.1",
+      "black",
+      []
+    ],
+    [
+      "lcd3:SCK",
+      "kiosk3:14",
+      "green",
+      []
+    ],
+    [
+      "lcd3:MOSI",
+      "kiosk3:13",
+      "blue",
+      []
+    ],
+    [
+      "lcd3:CS",
+      "kiosk3:15",
+      "orange",
+      []
+    ],
+    [
+      "lcd3:D/C",
+      "kiosk3:27",
+      "violet",
+      []
+    ],
+    [
+      "lcd3:RST",
+      "kiosk3:33",
+      "gray",
+      []
+    ],
+    [
+      "lcd3:LED",
+      "kiosk3:32",
+      "yellow",
+      []
+    ]
+  ],
+  "dependencies": {}
+}

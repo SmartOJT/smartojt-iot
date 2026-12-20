@@ -1,0 +1,6 @@
+# Mo phong B: KIOSK-03, noi Wi-Fi Wokwi-GUEST -> MQTT (nhan ma tu trung tam o mo phong A)
+[wokwi]
+version = 1
+firmware = 'build/kiosk3/kiosk.ino.merged.bin'
+elf = 'build/kiosk3/kiosk.ino.elf'
+rfc2217ServerPort = 4002
